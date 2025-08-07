@@ -1,0 +1,48 @@
+﻿@model List<SeLoChaneo.Models.Empleado>
+
+@{
+    ViewData["Title"] = "Lista de Empleados";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">Lista de Empleados</h2>
+
+<form method="get" asp-action="Index" class="mb-3 d-flex gap-2">
+    <input type="text" name="cedula" class="form-control" placeholder="Buscar por cédula" />
+    <button type="submit" class="btn btn-primary">Buscar</button>
+    <a href="/EmpleadosWeb/Crear" class="btn btn-success">Agregar Nuevo</a>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Cédula</th>
+            <th>Fecha Nac.</th>
+            <th>Ingreso</th>
+            <th>Salario</th>
+            <th>Vacaciones</th>
+            <th>Retiro</th>
+            <th>Liquidación</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Cedula</td>
+                <td>@item.FechaNacimiento.ToShortDateString()</td>
+                <td>@item.FechaIngreso.ToShortDateString()</td>
+                <td>@item.SalarioPorDia</td>
+                <td>@item.DiasVacacionesAcumulados</td>
+                <td>@(item.FechaRetiro?.ToShortDateString() ?? "Activo")</td>
+                <td>@item.MontoLiquidacion</td>
+                <td>
+                    <a asp-action="Detalle" asp-route-cedula="@item.Cedula" class="btn btn-sm btn-info">Ver</a>
+                    <a asp-action="Editar" asp-route-cedula="@item.Cedula" class="btn btn-sm btn-warning">Editar</a>
+                    <a asp-action="Eliminar" asp-route-cedula="@item.Cedula" class="btn btn-sm btn-danger">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

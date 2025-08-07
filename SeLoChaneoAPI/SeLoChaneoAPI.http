@@ -1,0 +1,6 @@
+@SeLoChaneoAPI_HostAddress = http://localhost:7126
+
+GET {{SeLoChaneoAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

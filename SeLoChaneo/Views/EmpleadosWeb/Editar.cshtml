@@ -1,0 +1,51 @@
+﻿@model SeLoChaneo.Models.Empleado
+
+@{
+    ViewData["Title"] = "Editar Empleado";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">Editar Empleado</h2>
+
+<form asp-action="Editar" method="post" class="bg-light p-4 border rounded shadow-sm">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label class="form-label">Cédula:</label>
+        <input asp-for="Cedula" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha de Nacimiento:</label>
+        <input asp-for="FechaNacimiento" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha de Ingreso:</label>
+        <input asp-for="FechaIngreso" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Salario por Día:</label>
+        <input asp-for="SalarioPorDia" type="number" step="0.01" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Días de Vacaciones Acumulados:</label>
+        <input asp-for="DiasVacacionesAcumulados" type="number" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha de Retiro:</label>
+        <input asp-for="FechaRetiro" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Monto de Liquidación:</label>
+        <input asp-for="MontoLiquidacion" type="number" step="0.01" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Cancelar</a>
+</form>
+
+

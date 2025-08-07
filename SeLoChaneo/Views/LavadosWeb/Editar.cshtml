@@ -1,0 +1,78 @@
+﻿@model SeLoChaneo.Models.Lavado
+
+@{
+    ViewData["Title"] = "Editar Lavado";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">Editar Lavado</h2>
+
+<form asp-action="Editar" method="post" class="card p-4 shadow-sm bg-light">
+    <input type="hidden" asp-for="Id" />
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label class="form-label">Placa del Vehículo:</label>
+        <input asp-for="PlacaVehiculo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Identificación del Cliente:</label>
+        <input asp-for="IdCliente" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Identificación del Empleado:</label>
+        <input asp-for="IdEmpleado" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tipo de Lavado:</label>
+        <select asp-for="TipoLavado" class="form-select">
+            <option selected="@("Básico" == Model.TipoLavado)">Básico</option>
+            <option selected="@("Premium" == Model.TipoLavado)">Premium</option>
+            <option selected="@("Deluxe" == Model.TipoLavado)">Deluxe</option>
+            <option selected="@("La joya" == Model.TipoLavado)">La joya</option>
+        </select>
+    </div>
+
+    <div class="mb-3" id="precio-container" style="display:none;">
+        <label class="form-label">Precio (solo para La joya):</label>
+        <input asp-for="Precio" class="form-control" />
+    </div>
+
+
+    <div class="mb-3">
+        <label class="form-label">Estado:</label>
+        <select asp-for="Estado" class="form-select">
+            <option selected="@("En proceso" == Model.Estado)">En proceso</option>
+            <option selected="@("Facturado" == Model.Estado)">Facturado</option>
+            <option selected="@("Agendado" == Model.Estado)">Agendado</option>
+        </select>
+    </div>
+
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        <a asp-action="Index" class="btn btn-secondary ms-2">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        const tipoSelect = document.querySelector('[name="TipoLavado"]');
+        const precioDiv = document.getElementById('precio-container');
+
+        function togglePrecio() {
+            if (tipoSelect.value === 'La joya') {
+                precioDiv.style.display = 'block';
+            } else {
+                precioDiv.style.display = 'none';
+                document.querySelector('[name="Precio"]').value = '';
+            }
+        }
+
+        tipoSelect.addEventListener('change', togglePrecio);
+        window.addEventListener('DOMContentLoaded', togglePrecio);
+    </script>
+}
+
+

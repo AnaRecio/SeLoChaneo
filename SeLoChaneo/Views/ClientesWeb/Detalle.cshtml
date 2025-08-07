@@ -1,0 +1,21 @@
+﻿@model SeLoChaneo.Models.Cliente
+
+@{
+    ViewData["Title"] = "Detalle del Cliente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">Detalle del Cliente</h2>
+
+<div class="bg-light p-4 border rounded shadow-sm">
+    <p><strong>Identificación:</strong> @Model.Identificacion</p>
+    <p><strong>Nombre Completo:</strong> @Model.NombreCompleto</p>
+    <p><strong>Provincia:</strong> @Model.Provincia</p>
+    <p><strong>Cantón:</strong> @Model.Canton</p>
+    <p><strong>Distrito:</strong> @Model.Distrito</p>
+    <p><strong>Dirección Exacta:</strong> @Model.DireccionExacta</p>
+    <p><strong>Teléfono:</strong> @Model.Telefono</p>
+    <p><strong>Preferencia de Lavado:</strong> @Model.PreferenciaLavado</p>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Volver a la lista</a>

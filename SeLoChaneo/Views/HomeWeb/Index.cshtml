@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Bienvenido a SeLoChaneo</h2>
+
+<p>Sistema de gestión para empleados, vehículos, clientes y lavados.</p>
+
+<ul>
+    <li><a asp-controller="EmpleadosWeb" asp-action="Index">Ir a Empleados</a></li>
+    <li><a asp-controller="VehiculosWeb" asp-action="Index">Ir a Vehículos</a></li>
+    <li><a asp-controller="ClientesWeb" asp-action="Index">Ir a Clientes</a></li>
+    <li><a asp-controller="LavadosWeb" asp-action="Index">Ir a Lavados</a></li>
+</ul>

@@ -1,0 +1,61 @@
+﻿@model SeLoChaneo.Models.Cliente
+
+@{
+    ViewData["Title"] = "Editar Cliente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">Editar Cliente</h2>
+
+<form asp-action="Editar" method="post" class="bg-light p-4 border rounded shadow-sm">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label class="form-label">Identificación:</label>
+        <input type="hidden" asp-for="Identificacion" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Nombre Completo:</label>
+        <input asp-for="NombreCompleto" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Provincia:</label>
+        <input asp-for="Provincia" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Cantón:</label>
+        <input asp-for="Canton" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Distrito:</label>
+        <input asp-for="Distrito" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Dirección Exacta:</label>
+        <textarea asp-for="DireccionExacta" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Teléfono:</label>
+        <input asp-for="Telefono" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Preferencia de Lavado:</label>
+        <select asp-for="PreferenciaLavado" class="form-select">
+            <option selected="@("Semanal" == Model.PreferenciaLavado)">Semanal</option>
+            <option selected="@("Quincenal" == Model.PreferenciaLavado)">Quincenal</option>
+            <option selected="@("Mensual" == Model.PreferenciaLavado)">Mensual</option>
+            <option selected="@("Otro" == Model.PreferenciaLavado)">Otro</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Cancelar</a>
+</form>
+
+

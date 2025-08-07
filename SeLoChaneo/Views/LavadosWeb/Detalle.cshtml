@@ -1,0 +1,22 @@
+﻿@model SeLoChaneo.Models.Lavado
+
+@{
+    ViewData["Title"] = "Detalle del Lavado";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">Detalle del Lavado</h2>
+
+<div class="card p-4 shadow-sm bg-light">
+    <p><strong>ID:</strong> @Model.Id</p>
+    <p><strong>Placa del Vehículo:</strong> @Model.PlacaVehiculo</p>
+    <p><strong>ID Cliente:</strong> @Model.IdCliente</p>
+    <p><strong>ID Empleado:</strong> @Model.IdEmpleado</p>
+    <p><strong>Tipo de Lavado:</strong> @Model.TipoLavado</p>
+    <p><strong>Precio:</strong> ₡@Model.Precio</p>
+    <p><strong>IVA (13%):</strong> ₡@Model.IVA</p>
+    <p><strong>Total:</strong> ₡@Model.Total</p>
+    <p><strong>Estado:</strong> @Model.Estado</p>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Volver a la lista</a>

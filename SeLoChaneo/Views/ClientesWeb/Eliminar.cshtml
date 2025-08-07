@@ -1,0 +1,30 @@
+﻿@model SeLoChaneo.Models.Cliente
+
+@{
+    ViewData["Title"] = "Eliminar Cliente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4 text-danger">Eliminar Cliente</h2>
+
+<div class="alert alert-warning">
+    ¿Está seguro que desea eliminar este cliente?
+</div>
+
+<div class="bg-light p-4 border rounded shadow-sm mb-3">
+    <p><strong>Identificación:</strong> @Model.Identificacion</p>
+    <p><strong>Nombre Completo:</strong> @Model.NombreCompleto</p>
+    <p><strong>Provincia:</strong> @Model.Provincia</p>
+    <p><strong>Cantón:</strong> @Model.Canton</p>
+    <p><strong>Distrito:</strong> @Model.Distrito</p>
+    <p><strong>Dirección Exacta:</strong> @Model.DireccionExacta</p>
+    <p><strong>Teléfono:</strong> @Model.Telefono</p>
+    <p><strong>Preferencia de Lavado:</strong> @Model.PreferenciaLavado</p>
+</div>
+
+<form asp-action="Eliminar" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Identificacion" />
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Cancelar</a>
+</form>

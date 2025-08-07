@@ -1,0 +1,29 @@
+﻿@model SeLoChaneo.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Eliminar Vehículo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4 text-danger">Eliminar Vehículo</h2>
+
+<div class="alert alert-warning">
+    ¿Está seguro que desea eliminar este vehículo?
+</div>
+
+<div class="bg-light p-4 border rounded shadow-sm mb-3">
+    <p><strong>Placa:</strong> @Model.Placa</p>
+    <p><strong>Marca:</strong> @Model.Marca</p>
+    <p><strong>Modelo:</strong> @Model.Modelo</p>
+    <p><strong>Tracción:</strong> @Model.Traccion</p>
+    <p><strong>Color:</strong> @Model.Color</p>
+    <p><strong>Última Fecha de Atención:</strong> @Model.UltimaFechaAtencion.ToShortDateString()</p>
+    <p><strong>Tratamiento Nano Cerámico:</strong> @(Model.TratamientoNanoCeramico ? "Sí" : "No")</p>
+</div>
+
+<form asp-action="Eliminar" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Placa" />
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Cancelar</a>
+</form>

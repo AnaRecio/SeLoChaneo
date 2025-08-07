@@ -1,0 +1,51 @@
+﻿@model List<SeLoChaneo.Models.Cliente>
+
+
+@{
+    ViewData["Title"] = "Lista de Clientes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">Lista de Clientes</h2>
+
+<form method="get" asp-controller="ClientesWeb" asp-action="Index" class="mb-3 d-flex gap-2">
+    <input type="text" name="identificacion" class="form-control" placeholder="Buscar por identificación" />
+    <button type="submit" class="btn btn-primary">Buscar</button>
+    <a href="/ClientesWeb/Crear" class="btn btn-success">Agregar Nuevo</a>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Identificación</th>
+            <th>Nombre</th>
+            <th>Provincia</th>
+            <th>Cantón</th>
+            <th>Distrito</th>
+            <th>Teléfono</th>
+            <th>Preferencia</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Identificacion</td>
+                <td>@item.NombreCompleto</td>
+                <td>@item.Provincia</td>
+                <td>@item.Canton</td>
+                <td>@item.Distrito</td>
+                <td>@item.Telefono</td>
+                <td>@item.PreferenciaLavado</td>
+                <td>
+                    <a asp-action="Detalle" asp-route-id="@item.Identificacion" class="btn btn-sm btn-info">Ver</a>
+                    <a asp-action="Editar" asp-route-id="@item.Identificacion" class="btn btn-sm btn-warning">Editar</a>
+                    <a asp-action="Eliminar" asp-route-id="@item.Identificacion" class="btn btn-sm btn-danger">Eliminar</a>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
